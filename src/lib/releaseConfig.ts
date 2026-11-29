@@ -1,3 +1,35 @@
+export const INTENDED_APK_DOWNLOAD_URL =
+  "https://github.com/shavedXpixel/JanaKavach-Releases/releases/download/v1.0.13/JanaKavach-v1.0.13.apk";
+
+const AUTHORIZED_APK_PATH =
+  "/shavedXpixel/JanaKavach-Releases/releases/download/v1.0.13/JanaKavach-v1.0.13.apk";
+
+/**
+ * Validates `NEXT_PUBLIC_APK_DOWNLOAD_URL` as the single source of truth for
+ * enabling the public APK download button.
+ *
+ * Returns the validated HTTPS URL only if it matches the authorized v1.0.13
+ * release asset; returns "" for absent, empty, malformed, outdated, or
+ * unexpected URLs so the UI stays in the disabled "Research Beta — Restricted Access" state.
+ */
+export function resolveAuthorizedApkDownloadUrl(rawUrl?: string): string {
+  const trimmed = (rawUrl || "").trim();
+  if (!trimmed) return "";
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:") return "";
+    if (parsed.hostname.toLowerCase() !== "github.com") return "";
+    if (parsed.pathname !== AUTHORIZED_APK_PATH) return "";
+    return parsed.toString();
+  } catch {
+    return "";
+  }
+}
+
+const resolvedApkUrl = resolveAuthorizedApkDownloadUrl(
+  process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL
+);
+
 export const RELEASE_CONFIG = {
   appName: "JanaKavach",
   tagline: "AI for a Safer and Smarter Odisha",
@@ -22,21 +54,9 @@ export const RELEASE_CONFIG = {
   githubReleasesUrl: "https://github.com/shavedXpixel/JanaKavach-Releases/releases",
   githubReleaseTagUrl:
     "https://github.com/shavedXpixel/JanaKavach-Releases/releases/tag/v1.0.13",
-  intendedApkDownloadUrl:
-    "https://github.com/shavedXpixel/JanaKavach-Releases/releases/download/v1.0.13/JanaKavach-v1.0.13.apk",
-  // Unrestricted public APK distribution remains gated until bundled shelter dataset
-  // redistribution and safety guide expert/linguistic review are resolved.
-  // Also ignores stale NEXT_PUBLIC_APK_DOWNLOAD_URL values (e.g. v1.0.4) unless
-  // NEXT_PUBLIC_ENABLE_PUBLIC_APK_DOWNLOAD is explicitly set to "true" and the URL
-  // matches the current release.
-  publicDownloadEnabled:
-    process.env.NEXT_PUBLIC_ENABLE_PUBLIC_APK_DOWNLOAD === "true" &&
-    (process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL || "").includes("v1.0.13"),
-  activeApkUrl:
-    process.env.NEXT_PUBLIC_ENABLE_PUBLIC_APK_DOWNLOAD === "true" &&
-    (process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL || "").includes("v1.0.13")
-      ? process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL || ""
-      : "",
+  intendedApkDownloadUrl: INTENDED_APK_DOWNLOAD_URL,
+  publicDownloadEnabled: resolvedApkUrl.length > 0,
+  activeApkUrl: resolvedApkUrl,
   releaseNotesUrl: process.env.NEXT_PUBLIC_RELEASE_NOTES_URL || "/release-notes",
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ||
