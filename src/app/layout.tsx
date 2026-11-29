@@ -16,20 +16,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "JanaKavach (ଜନକବଚ) — AI for a Safer and Smarter Odisha",
   description:
-    "An offline-first disaster preparedness and governance research platform designed around the needs of Odisha's communities. Research prototype developed for the Odisha AI Hackathon.",
+    "An offline-first disaster management and citizen assistance platform designed for Odisha. Access 11 offline safety guides, report local incidents, discover shelters, and receive district-based disaster advisories.",
   keywords: [
     "JanaKavach",
     "ଜନକବଚ",
-    "Odisha Disaster Management",
-    "Offline-first safety",
+    "Odisha disaster management",
+    "Offline disaster safety guides",
+    "District-based disaster warnings",
+    "Citizen incident reporting",
     "Odisha AI Hackathon",
     "Cyclone safety Odisha",
-    "CMRF Shelters",
-    "Khordha weather",
     "Odia disaster guides",
-    "OSDMA",
+    "Shelter Truth Ledger",
   ],
-  authors: [{ name: "JanaKavach Research Pilot" }],
+  authors: [{ name: "JanaKavach Research Team" }],
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   alternates: {
     canonical: "/",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "JanaKavach (ଜନକବଚ) — AI for a Safer and Smarter Odisha",
     description:
-      "Offline-first disaster preparedness, localized weather, 158 CMRF shelter listings, and bilingual OSDMA safety guides for Odisha.",
+      "Offline-first disaster management for Odisha: 11 native bilingual safety guides, district-based audible disaster warnings, citizen incident reporting, and shelter discovery.",
     url: siteUrl || "/",
     siteName: "JanaKavach",
     images: [
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "JanaKavach (ଜନକବଚ) — AI for a Safer and Smarter Odisha",
     description:
-      "Offline-first disaster preparedness & governance research platform for Odisha communities.",
+      "Offline-first disaster safety guides, district-based disaster warnings, and citizen incident reporting for Odisha communities.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -86,9 +86,29 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "JanaKavach (ଜନକବଚ)",
+    operatingSystem: "Android",
+    applicationCategory: "UtilitiesApplication",
+    softwareVersion: "1.0.13",
+    description:
+      "Offline-first disaster management and citizen assistance research prototype for Odisha with 11 native bilingual safety guides, district-based disaster warnings, and incident reporting.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+  };
+
   return (
     <html lang="en" className="scroll-smooth">
       <body className="min-h-screen bg-[#F7F1E5] text-[#1E2522] antialiased selection:bg-[#8B3028] selection:text-[#F7F1E5]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <LanguageProvider>
           {children}
         </LanguageProvider>

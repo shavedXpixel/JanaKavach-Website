@@ -2,7 +2,8 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Smartphone, LayoutDashboard, ExternalLink, ShieldAlert, Check } from "lucide-react";
+import { Smartphone, LayoutDashboard, Server, ExternalLink, ShieldAlert, Check } from "lucide-react";
+import { RELEASE_CONFIG } from "@/lib/releaseConfig";
 
 export function RolesSection() {
   const { t } = useLanguage();
@@ -23,8 +24,8 @@ export function RolesSection() {
           </p>
         </div>
 
-        {/* Dual Roles Comparison */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        {/* Ecosystem Pillars */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
           {/* Citizen Companion */}
           <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E2D9CC] shadow-xs space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
@@ -55,7 +56,7 @@ export function RolesSection() {
                 href="#download"
                 className="inline-flex items-center gap-2 text-xs font-bold text-[#8B3028] hover:underline"
               >
-                <span>Download Citizen APK (v1.0.10)</span>
+                <span>Download Citizen APK (v{RELEASE_CONFIG.version})</span>
                 <span>→</span>
               </a>
             </div>
@@ -101,6 +102,40 @@ export function RolesSection() {
                 <span>{t.roles.portalAction}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
+            </div>
+          </div>
+
+          {/* Cloud Infrastructure */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2D9CC] shadow-xs space-y-6 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#E3A84B]/20 text-[#8B3028] flex items-center justify-center">
+                <Server className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-[#8B3028]">
+                  Cloud Infrastructure
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4A5568] mt-1 leading-relaxed">
+                  Connected backend services coordinating citizen reports, shelter ledgers, and manual district warnings.
+                </p>
+              </div>
+              <ul className="space-y-2.5 pt-2">
+                {[
+                  "Flutter Android application (offline-first SQLite & FCM)",
+                  "Next.js officer dashboard and public distribution website",
+                  "FastAPI REST backend with role-based JWT & device signing",
+                  "PostgreSQL database for incident, shelter & audit ledgers",
+                  "Firebase Cloud Messaging for district-targeted warnings",
+                ].map((pt, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-xs text-[#1E2522]">
+                    <Check className="w-4 h-4 text-[#17655B] shrink-0 mt-0.5" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="pt-4 border-t border-[#E8DFC9] text-[11px] text-[#718096]">
+              Deterministic decision-support architecture • Zero paid APIs
             </div>
           </div>
         </div>

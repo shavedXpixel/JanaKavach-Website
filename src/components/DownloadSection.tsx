@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import QRCode from "qrcode";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { RELEASE_CONFIG } from "@/lib/releaseConfig";
 import {
   Download,
   Copy,
@@ -20,17 +21,14 @@ import {
 } from "lucide-react";
 
 export function DownloadSection() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [qrSvg, setQrSvg] = useState<string>("");
 
-  const apkUrl = process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL || "";
-  const releaseNotesUrl =
-    process.env.NEXT_PUBLIC_RELEASE_NOTES_URL || "/release-notes";
-  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
-
-  const sha256Checksum =
-    "8B69D5317D5F3942ED0C713D4CC325EBCEF4B7B4C7AF9554D99452DF6F1D2503";
+  const apkUrl = RELEASE_CONFIG.activeApkUrl;
+  const releaseNotesUrl = RELEASE_CONFIG.releaseNotesUrl;
+  const configuredSiteUrl = RELEASE_CONFIG.siteUrl;
+  const sha256Checksum = RELEASE_CONFIG.sha256;
 
   // Generate QR Code ONLY from the configured deployment URL or verified window origin
   useEffect(() => {
@@ -87,14 +85,21 @@ export function DownloadSection() {
                   JanaKavach Android APK
                 </span>
                 <span className="bg-[#17655B] text-white text-xs font-mono font-bold px-2 py-0.5 rounded">
-                  v{t.download.version}
+                  v{RELEASE_CONFIG.version}
                 </span>
                 <span className="bg-[#E3A84B]/20 text-[#8B3028] text-xs font-mono font-bold px-2 py-0.5 rounded">
-                  Build {t.download.build} • Research Beta
+                  Build {RELEASE_CONFIG.build} • {RELEASE_CONFIG.releaseChannel}
                 </span>
               </div>
               <p className="text-xs text-[#718096] mt-1 font-mono">
-                Filename: JanaKavach-v1.0.10.apk ({t.download.size})
+                Filename: {RELEASE_CONFIG.apkFilename} (
+                {language === "or"
+                  ? RELEASE_CONFIG.apkSizeLabelOdia
+                  : RELEASE_CONFIG.apkSizeLabel}
+                ) • Released{" "}
+                {language === "or"
+                  ? RELEASE_CONFIG.releaseDateOdia
+                  : RELEASE_CONFIG.releaseDate}
               </p>
             </div>
 
@@ -103,7 +108,7 @@ export function DownloadSection() {
               {apkUrl ? (
                 <a
                   href={apkUrl}
-                  download="JanaKavach-v1.0.10.apk"
+                  download={RELEASE_CONFIG.apkFilename}
                   className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 bg-[#8B3028] hover:bg-[#6E221B] text-[#F7F1E5] font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B3028]"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
@@ -164,7 +169,7 @@ export function DownloadSection() {
               </span>
               <div className="flex items-center gap-1.5 mt-1 text-xs font-semibold text-[#1E2522]">
                 <FileCheck2 className="w-3.5 h-3.5 text-[#17655B]" />
-                <span>381 Tests Passed</span>
+                <span>{RELEASE_CONFIG.testsPassed} Tests Passed</span>
               </div>
             </div>
 
@@ -219,13 +224,34 @@ export function DownloadSection() {
               <p className="text-xs text-[#4A5568] leading-relaxed">
                 {t.download.pilotTesterNoticeDesc}
               </p>
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
                   href={releaseNotesUrl}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B3028] hover:underline"
                 >
                   <span>{t.download.releaseNotesLink}</span>
                   <ExternalLink className="w-3 h-3" />
+                </Link>
+                <a
+                  href={RELEASE_CONFIG.githubReleaseTagUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#17655B] hover:underline"
+                >
+                  <span>GitHub Release Notes</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <Link
+                  href="/privacy"
+                  className="text-xs font-semibold text-[#4A5568] hover:text-[#8B3028] hover:underline"
+                >
+                  Privacy Policy
+                </Link>
+                <Link
+                  href="/disclaimer"
+                  className="text-xs font-semibold text-[#4A5568] hover:text-[#8B3028] hover:underline"
+                >
+                  Research Disclaimer
                 </Link>
               </div>
             </div>

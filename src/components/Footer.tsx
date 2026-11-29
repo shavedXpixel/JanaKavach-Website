@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { Shield, ExternalLink, FileText, Lock, AlertTriangle } from "lucide-react";
 import { OdishaPattern } from "./OdishaPattern";
+import { RELEASE_CONFIG } from "@/lib/releaseConfig";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -88,7 +89,7 @@ export function Footer() {
                 >
                   <span>{t.footer.links.download}</span>
                   <span className="text-[10px] bg-[#8B3028] text-white px-1.5 py-0.2 rounded font-mono">
-                    v1.0.10
+                    v{RELEASE_CONFIG.version}
                   </span>
                 </Link>
               </li>
